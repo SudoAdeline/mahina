@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body>
+<canvas id="c512" width="512" height="512"></canvas>
+<canvas id="c192" width="192" height="192"></canvas>
+<script>
+function drawIcon(canvas) {
+  const s = canvas.width;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  const bg = ctx.createRadialGradient(s/2, s/2, 0, s/2, s/2, s*0.7);
+  bg.addColorStop(0, '#A0436E');
+  bg.addColorStop(0.6, '#8B2252');
+  bg.addColorStop(1, '#5C1A3A');
+  ctx.fillStyle = bg;
+  ctx.beginPath();
+  ctx.roundRect(0, 0, s, s, s * 0.22);
+  ctx.fill();
+
+  // Hibiscus emoji
+  ctx.font = `${s * 0.5}px serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('🌺', s/2, s * 0.42);
+
+  // Text
+  ctx.fillStyle = 'rgba(255,255,255,0.95)';
+  ctx.font = `300 ${s * 0.11}px Georgia, serif`;
+  ctx.letterSpacing = `${s * 0.01}px`;
+  ctx.fillText('Mahina', s/2, s * 0.78);
+}
+
+drawIcon(document.getElementById('c512'));
+drawIcon(document.getElementById('c192'));
+</script>
+</body>
+</html>
