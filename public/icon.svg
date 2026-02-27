@@ -1,12 +1,87 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="50%" r="70%">
-      <stop offset="0%" stop-color="#A0436E"/>
-      <stop offset="60%" stop-color="#8B2252"/>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F9EDE5"/>
+      <stop offset="50%" stop-color="#F5E1D4"/>
+      <stop offset="100%" stop-color="#EECFC0"/>
+    </linearGradient>
+    <linearGradient id="moon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B2252"/>
       <stop offset="100%" stop-color="#5C1A3A"/>
-    </radialGradient>
+    </linearGradient>
+    <linearGradient id="flower1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4726A"/>
+      <stop offset="100%" stop-color="#C25B6E"/>
+    </linearGradient>
+    <linearGradient id="flower2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8A87C"/>
+      <stop offset="100%" stop-color="#D4886A"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9A8BA8"/>
+      <stop offset="100%" stop-color="#7B6B8D"/>
+    </linearGradient>
   </defs>
+
+  <!-- Soft warm background -->
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <text x="256" y="230" text-anchor="middle" font-size="200" dominant-baseline="central">🌺</text>
-  <text x="256" y="400" text-anchor="middle" font-family="Georgia, serif" font-size="56" font-weight="300" fill="rgba(255,255,255,0.95)" letter-spacing="6">Mahina</text>
+
+  <!-- Subtle radial glow behind moon -->
+  <circle cx="256" cy="220" r="140" fill="#8B2252" opacity="0.06"/>
+
+  <!-- Crescent moon -->
+  <path d="M 220 120
+           A 110 110 0 1 0 220 320
+           A 80 80 0 1 1 220 120 Z"
+        fill="url(#moon)" opacity="0.9"/>
+
+  <!-- Stars / sparkles -->
+  <circle cx="340" cy="150" r="3" fill="#8B2252" opacity="0.5"/>
+  <circle cx="360" cy="190" r="2" fill="#8B2252" opacity="0.35"/>
+  <circle cx="320" cy="130" r="2" fill="#8B2252" opacity="0.4"/>
+  <circle cx="370" cy="160" r="1.5" fill="#8B2252" opacity="0.3"/>
+  <circle cx="350" cy="220" r="2.5" fill="#8B2252" opacity="0.25"/>
+
+  <!-- Flower cluster bottom-right of moon -->
+  <!-- Large hibiscus-style flower -->
+  <g transform="translate(310, 280)" opacity="0.85">
+    <!-- Petals -->
+    <ellipse cx="0" cy="-22" rx="14" ry="24" fill="url(#flower1)" transform="rotate(0)"/>
+    <ellipse cx="0" cy="-22" rx="14" ry="24" fill="url(#flower1)" transform="rotate(72)"/>
+    <ellipse cx="0" cy="-22" rx="14" ry="24" fill="url(#flower1)" transform="rotate(144)"/>
+    <ellipse cx="0" cy="-22" rx="14" ry="24" fill="url(#flower1)" transform="rotate(216)"/>
+    <ellipse cx="0" cy="-22" rx="14" ry="24" fill="url(#flower1)" transform="rotate(288)"/>
+    <!-- Center -->
+    <circle cx="0" cy="0" r="8" fill="#F9EDE5" opacity="0.9"/>
+    <circle cx="0" cy="0" r="4" fill="#E8A87C" opacity="0.7"/>
+  </g>
+
+  <!-- Medium flower -->
+  <g transform="translate(350, 310)" opacity="0.7">
+    <ellipse cx="0" cy="-15" rx="10" ry="17" fill="url(#flower2)" transform="rotate(15)"/>
+    <ellipse cx="0" cy="-15" rx="10" ry="17" fill="url(#flower2)" transform="rotate(87)"/>
+    <ellipse cx="0" cy="-15" rx="10" ry="17" fill="url(#flower2)" transform="rotate(159)"/>
+    <ellipse cx="0" cy="-15" rx="10" ry="17" fill="url(#flower2)" transform="rotate(231)"/>
+    <ellipse cx="0" cy="-15" rx="10" ry="17" fill="url(#flower2)" transform="rotate(303)"/>
+    <circle cx="0" cy="0" r="6" fill="#F9EDE5" opacity="0.9"/>
+    <circle cx="0" cy="0" r="3" fill="#D4726A" opacity="0.5"/>
+  </g>
+
+  <!-- Small bud -->
+  <g transform="translate(280, 320)" opacity="0.6">
+    <ellipse cx="0" cy="-10" rx="7" ry="12" fill="url(#flower1)" transform="rotate(-10)"/>
+    <ellipse cx="0" cy="-10" rx="7" ry="12" fill="url(#flower1)" transform="rotate(62)"/>
+    <ellipse cx="0" cy="-10" rx="7" ry="12" fill="url(#flower1)" transform="rotate(134)"/>
+    <ellipse cx="0" cy="-10" rx="7" ry="12" fill="url(#flower1)" transform="rotate(206)"/>
+    <ellipse cx="0" cy="-10" rx="7" ry="12" fill="url(#flower1)" transform="rotate(278)"/>
+    <circle cx="0" cy="0" r="4" fill="#F9EDE5" opacity="0.8"/>
+  </g>
+
+  <!-- Decorative leaves -->
+  <path d="M 270 340 Q 250 360 240 350 Q 250 340 270 340 Z" fill="url(#leaf)" opacity="0.5"/>
+  <path d="M 370 330 Q 390 345 385 355 Q 375 345 370 330 Z" fill="url(#leaf)" opacity="0.4"/>
+  <path d="M 295 340 Q 300 360 290 365 Q 285 350 295 340 Z" fill="url(#leaf)" opacity="0.45"/>
+
+  <!-- App name -->
+  <text x="256" y="430" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="400" fill="#5C1A3A" letter-spacing="5" opacity="0.85">Mahina</text>
 </svg>

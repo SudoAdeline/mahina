@@ -10,6 +10,14 @@ const PHASE_DATA = {
     color: "#8B2252",
     gradient: "linear-gradient(135deg, #5C1A3A 0%, #8B2252 40%, #A0436E 100%)",
     bgSoft: "rgba(139, 34, 82, 0.08)",
+    worldNames: [
+      { language: "Swahili", name: "Wakati wa Kupumzika", meaning: "Time of Rest" },
+      { language: "Yoruba", name: "Àkókò Ìsinmi", meaning: "Time of Rest" },
+      { language: "Japanese", name: "休息の時", meaning: "Toki of Rest" },
+      { language: "Sanskrit", name: "विश्रान्तिकालः", meaning: "Vishrāntikālaḥ" },
+      { language: "Portuguese", name: "Tempo de Descanso", meaning: "Time of Rest" },
+      { language: "Arabic", name: "وقت الراحة", meaning: "Waqt al-Rāḥa" },
+    ],
     affirmation: [
       "I honor my body's need to rest and release.",
       "I am whole, even in stillness.",
@@ -51,6 +59,14 @@ const PHASE_DATA = {
     color: "#D4726A",
     gradient: "linear-gradient(135deg, #C25B6E 0%, #D4726A 40%, #E8967A 100%)",
     bgSoft: "rgba(212, 114, 106, 0.08)",
+    worldNames: [
+      { language: "Swahili", name: "Wakati wa Kukua", meaning: "Time of Growing" },
+      { language: "Yoruba", name: "Àkókò Ìdàgbàsókè", meaning: "Time of Growth" },
+      { language: "Japanese", name: "成長の時", meaning: "Toki of Growth" },
+      { language: "Sanskrit", name: "वृद्धिकालः", meaning: "Vṛddhikālaḥ" },
+      { language: "Portuguese", name: "Tempo de Florescer", meaning: "Time of Flourishing" },
+      { language: "Arabic", name: "وقت النمو", meaning: "Waqt al-Numuw" },
+    ],
     affirmation: [
       "I am rising. New energy blooms within me.",
       "I welcome creativity and fresh beginnings.",
@@ -92,6 +108,14 @@ const PHASE_DATA = {
     color: "#E8A87C",
     gradient: "linear-gradient(135deg, #D4886A 0%, #E8A87C 40%, #F2C49B 100%)",
     bgSoft: "rgba(232, 168, 124, 0.08)",
+    worldNames: [
+      { language: "Swahili", name: "Wakati wa Kuchanua", meaning: "Time of Blooming" },
+      { language: "Yoruba", name: "Àkókò Ìtànṣán", meaning: "Time of Radiance" },
+      { language: "Japanese", name: "開花の時", meaning: "Toki of Blooming" },
+      { language: "Sanskrit", name: "पुष्पकालः", meaning: "Puṣpakālaḥ" },
+      { language: "Portuguese", name: "Tempo de Brilhar", meaning: "Time of Shining" },
+      { language: "Arabic", name: "وقت التفتّح", meaning: "Waqt al-Tafattuḥ" },
+    ],
     affirmation: [
       "I am magnetic. I radiate from within.",
       "My body is a temple of creation and power.",
@@ -133,6 +157,14 @@ const PHASE_DATA = {
     color: "#7B6B8D",
     gradient: "linear-gradient(135deg, #5E4D6E 0%, #7B6B8D 40%, #9A8BA8 100%)",
     bgSoft: "rgba(123, 107, 141, 0.08)",
+    worldNames: [
+      { language: "Swahili", name: "Wakati wa Kujiandaa", meaning: "Time of Preparing" },
+      { language: "Yoruba", name: "Àkókò Ìmúrasílẹ̀", meaning: "Time of Preparation" },
+      { language: "Japanese", name: "準備の時", meaning: "Toki of Preparation" },
+      { language: "Sanskrit", name: "सज्जाकालः", meaning: "Sajjākālaḥ" },
+      { language: "Portuguese", name: "Tempo de Recolher", meaning: "Time of Gathering In" },
+      { language: "Arabic", name: "وقت التهيئة", meaning: "Waqt al-Tahyi'a" },
+    ],
     affirmation: [
       "I trust the slowing. I trust the turning inward.",
       "I am enough, even as I soften.",
@@ -211,6 +243,7 @@ export default function Mahina() {
   const [breathPhase, setBreathPhase] = useState("idle");
   const [showAllPhases, setShowAllPhases] = useState(false);
   const [fadeIn, setFadeIn] = useState(false);
+  const [worldNameIndex, setWorldNameIndex] = useState(0);
 
   // Restore saved period date on load
   useEffect(() => {
@@ -232,6 +265,15 @@ export default function Mahina() {
       const interval = setInterval(() => {
         setAffirmationIndex(prev => (prev + 1) % PHASE_DATA[currentPhase].affirmation.length);
       }, 6000);
+      return () => clearInterval(interval);
+    }
+  }, [screen, currentPhase]);
+
+  useEffect(() => {
+    if (screen === "dashboard" && currentPhase) {
+      const interval = setInterval(() => {
+        setWorldNameIndex(prev => (prev + 1) % PHASE_DATA[currentPhase].worldNames.length);
+      }, 4000);
       return () => clearInterval(interval);
     }
   }, [screen, currentPhase]);
@@ -489,7 +531,26 @@ export default function Mahina() {
           <p style={{ fontSize: 14, opacity: 0.85, letterSpacing: 2, fontStyle: "italic", marginTop: 2 }}>
             {phaseData.hawaiian} — {phaseData.subtitle}
           </p>
-          <p style={{ fontSize: 12, opacity: 0.7, marginTop: 4, letterSpacing: 1 }}>
+
+          {/* World Names */}
+          <div style={{
+            marginTop: 10,
+            padding: "8px 16px",
+            background: "rgba(255,255,255,0.12)",
+            borderRadius: 12,
+            display: "inline-block",
+            minWidth: 200,
+            transition: "all 0.5s ease",
+          }}>
+            <p style={{ fontSize: 10, opacity: 0.6, letterSpacing: 2, textTransform: "uppercase", marginBottom: 2 }}>
+              {phaseData.worldNames[worldNameIndex].language}
+            </p>
+            <p style={{ fontSize: 15, opacity: 0.95, letterSpacing: 1, fontStyle: "italic" }}>
+              {phaseData.worldNames[worldNameIndex].name}
+            </p>
+          </div>
+
+          <p style={{ fontSize: 12, opacity: 0.7, marginTop: 8, letterSpacing: 1 }}>
             {phaseData.days} · {phaseData.moonPhase}
           </p>
 
@@ -630,6 +691,7 @@ export default function Mahina() {
                           <div>
                             <p style={{ fontSize: 15, fontWeight: 600, color: pd.color }}>{pd.name}</p>
                             <p style={{ fontSize: 12, color: "#8B6B6B", fontStyle: "italic" }}>{pd.hawaiian} · {pd.days}</p>
+                            <p style={{ fontSize: 11, color: "#A09090", fontStyle: "italic", marginTop: 2 }}>{pd.worldNames[0].name} ({pd.worldNames[0].language})</p>
                           </div>
                           {isCurrent && <span style={{ marginLeft: "auto", fontSize: 10, background: pd.color, color: "#FFF", padding: "2px 10px", borderRadius: 10, letterSpacing: 1, fontWeight: 600 }}>NOW</span>}
                         </div>
